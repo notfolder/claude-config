@@ -38,11 +38,13 @@ a〜c と、qiita-writer 側の Do Not への 1 行（Mermaid のラベルに記
 
 ## yomiyasu を更新したとき
 
-`build-merge.py` は、統合前の qiita-writer の SKILL.md と yomiyasu の SKILL.md から
-この SKILL.md を組み立てるスクリプト。置換元が原文に 1 回だけ現れることを確かめるので、
-上流で該当の文が変わっていれば、そこで止まって知らせる。
+この SKILL.md は、統合した後も直接書き換えている（冒頭の「初めて読む人がそのまま理解できる文章を書く」の節など）。
+yomiyasu を更新したら、次の手順で手で反映する。
 
-    python3 build-merge.py "$HOME" <統合前の qiita-writer SKILL.md> > SKILL.md
-
-統合前の SKILL.md は git の 632929c 時点の `skills/qiita-writer/SKILL.md`
-（`git -C ~/.claude show 632929c:skills/qiita-writer/SKILL.md`）。
+1. `git -C ~/.claude diff -- skills/yomiyasu/SKILL.md` で、yomiyasu の SKILL.md の 1 章（コア設計思想）と
+   2 章（実行手順）の変わった文を見る。
+2. 変わった文を、この SKILL.md の「日本語の書き方（yomiyasu 由来）」と「実行手順（yomiyasu 由来）」の
+   同じ箇所へ写す。要約や言い換えはしない。
+3. 変わった文が上の「Qiita 向けに書き換えた箇所」の表に載っている文なら、表の書き換えを当て直してから写す。
+4. `references/` の資料名と `scripts/yomiyasu_lint.py` のパスが変わっていないかを確かめる。
+   変わっていれば、この SKILL.md の実行手順の中のパスを直す。

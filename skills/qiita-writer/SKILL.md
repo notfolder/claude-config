@@ -7,6 +7,13 @@ description: Use when the user asks to create or revise a Japanese Qiita technic
 
 Qiita 向けの日本語技術記事を作成・整理・改善するための skill です。
 
+## 初めて読む人がそのまま理解できる文章を書く
+
+- 専門用語は、その分野で普通に使われている語を使う。自分で言い換えない。
+- 自分で作った呼び名、略語、たとえ、ぼかした言い方を使わない。何が起きているか具体的に書く。
+- 前に出した記号や番号だけで物事を指さない。指す時は中身を言葉で書く。
+- 誰が、何に対して、何をやるのかを省かない。
+
 ## 優先順位
 
 日本語の書き方と実行手順は yomiyasu（MIT, https://github.com/nanaism/yomiyasu）の SKILL.md を取り込んでいる。由来と書き換えた箇所は同じディレクトリの SOURCE.md にある。

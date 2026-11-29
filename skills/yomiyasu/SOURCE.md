@@ -39,5 +39,6 @@
 
 `skills/qiita-writer/` が、この SKILL.md の 1・2 章を取り込み、`references/` と
 `scripts/yomiyasu_lint.py` をこの場所のパスで直接読んでいる（2026-10-02）。
-上流を取り込み直したら `skills/qiita-writer/SOURCE.md` の手順で組み立て直すこと。
+上流を取り込み直したら `skills/qiita-writer/SOURCE.md` の「yomiyasu を更新したとき」の手順で、
+変わった文を qiita-writer の SKILL.md へ手で反映すること。
 ファイル名や置き場所を変えると qiita-writer が黙って資料を読めなくなる。
