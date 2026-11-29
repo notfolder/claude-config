@@ -12,10 +12,12 @@
 LIMIT="${CLAUDE_MD_MAX_LINES:-200}"
 SKILL="session-handover"
 input="$(cat)"
+. "$HOME/.claude/hooks/lib-python.sh"
+[ -n "$PY" ] || exit 0
 
 # 対象ファイルを決める。ただし、このセッションで session-handover スキルが
 # 起動していなければ何も出さずに終わる。
-targets="$(printf '%s' "$input" | SKILL="$SKILL" python3 -c '
+targets="$(printf '%s' "$input" | SKILL="$SKILL" "$PY" -c '
 import json, os, sys
 
 d = json.load(sys.stdin)
@@ -60,7 +62,7 @@ elif "CLAUDE.md" in cmd:
         if os.path.isfile(p) and p not in out:
             out.append(p)
 print("\n".join(out))
-' 2>/dev/null)"
+' 2>/dev/null | tr -d '\r')"
 
 [ -z "$targets" ] && exit 0
 

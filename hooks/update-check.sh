@@ -13,30 +13,32 @@
 #
 # 配布元はネイティブ版の公式インストーラ（https://claude.ai/install.sh）が参照するものと同じ。
 set -u
+. "$HOME/.claude/hooks/lib-python.sh"
 cat > /dev/null   # フック入力を捨てる
+[ -n "$PY" ] || exit 0
 
 BASE="https://downloads.claude.ai/claude-code-releases"
 
-channel=$(/usr/bin/python3 -c '
+channel=$("$PY" -c '
 import json, os
 try:
     print(json.load(open(os.path.expanduser("~/.claude/settings.json"))).get("autoUpdatesChannel") or "latest")
 except Exception:
     print("latest")
-' 2>/dev/null)
+' 2>/dev/null | tr -d '\r')
 [ "$channel" = "stable" ] || channel="latest"
 
 bin="$HOME/.local/bin/claude"
 [ -x "$bin" ] || bin=$(command -v claude 2>/dev/null) || exit 0
-current=$("$bin" --version 2>/dev/null | awk 'NR==1{print $1}')
-latest=$(/usr/bin/curl -fsS -m 3 "$BASE/$channel" 2>/dev/null | tr -d '[:space:]')
+current=$("$bin" --version 2>/dev/null | awk 'NR==1{print $1}' | tr -d '\r')
+latest=$(curl -fsS -m 3 "$BASE/$channel" 2>/dev/null | tr -d '[:space:]')
 
 # 版番号の形をしていなければ（オフライン・エラーページ等）黙って終わる
 case "$current$latest" in *[!0-9.]*) exit 0 ;; esac
 [ -n "$current" ] && [ -n "$latest" ] || exit 0
 
 # 配布元の方が新しいときだけ知らせる（手元が先行している場合は黙る）
-/usr/bin/python3 - "$current" "$latest" "$channel" <<'EOF'
+"$PY" - "$current" "$latest" "$channel" <<'EOF'
 import json, sys
 cur, new, ch = sys.argv[1:4]
 key = lambda v: tuple(int(x) for x in v.split("."))

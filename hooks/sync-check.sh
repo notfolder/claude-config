@@ -16,6 +16,7 @@
 # session-brief.sh と違い cwd を問わない。~/.claude は全プロジェクト共通のため。
 set -u
 R="$HOME/.claude"
+. "$R/hooks/lib-python.sh"
 cat > /dev/null   # フック入力を捨てる(cwd は見ない)
 
 MSGS=""
@@ -32,8 +33,8 @@ $1"
 # 無言の経路を作らないため、どの分岐からもここを通って抜ける。
 emit() {
   [ -n "$MSGS" ] || MSGS="[.claude] 同期状態を確認できませんでした(想定外の経路)"
-  if [ -x /usr/bin/python3 ]; then
-    if printf '%s' "$MSGS" | /usr/bin/python3 -c '
+  if [ -n "$PY" ]; then
+    if printf '%s' "$MSGS" | "$PY" -c '
 import json, sys
 text = sys.stdin.read().rstrip("\n")
 print(json.dumps({
