@@ -11,7 +11,8 @@
 | `estimate-log.md` | 作業量の見積もりのルールと、見積もりと実績のずれの記録 |
 | `hooks/` | SessionStartなどのフック（前回の引き継ぎの表示、同期状態の確認、更新の確認、CLAUDE.mdの行数の確認） |
 | `skills/` | スキル（claude.aiの会話の書き出し、Macのスリープ、Qiitaへの投稿と記事の作成、引き継ぎとバックログの運用、日本語のリライト） |
-| `settings.example.json` | フックの登録の見本。`settings.json`自体はマシンごとに持ち、同期しない |
+| `output-styles/` | Output Style（全応答に効く指示）。`plain-prose.md`は比喩や飾った言い回しを抑える |
+| `settings.example.json` | フックの登録と、既定のOutput Style（`outputStyle`）の見本。`settings.json`自体はマシンごとに持ち、同期しない |
 
 `.gitignore`は許可リスト方式で、既定では何も同期しません。
 会話履歴、メモリ、計画（`plans/`）、認証情報、`settings.json`はリポジトリに入りません。
@@ -53,7 +54,8 @@ https://github.com/notfolder/claude-config を ~/.claude に取り込み、手�
      ~/CLAUDE.md に移すことを提案する。
    - 手元にしか無いフックやスキルは消さない。
 5. フックの登録: settings.example.json の hooks を、手元の settings.json の hooks に足す。
-   同じコマンドが既にあれば足さない。settings.json のほかの設定には触れない。
+   同じコマンドが既にあれば足さない。settings.example.json の outputStyle も、手元の settings.json に
+   同じ値で書く。settings.json のほかの設定には触れない。
 6. 報告: 最後に git status を見せ、マージで生じた差分（手元で書き換えたファイル）を一覧にする。
    コミットと push はしない。
 
@@ -111,7 +113,8 @@ Claude Codeに「~/.claude をリモートに合わせて。素の git pull は�
 ### 取り込んだあと
 
 - `CLAUDE.md`・スキル・フックの変更が効くのは、次に起動したセッションからです。動いているセッションは再起動してください。
-- `settings.example.json`が変わったときは、増えたフックの登録を手元の`settings.json`に手で足します。`settings.json`は同期しないので、自動では変わりません。
+- `settings.example.json`が変わったときは、増えたフックの登録と`outputStyle`の値を手元の`settings.json`に手で足します。`settings.json`は同期しないので、自動では変わりません。
+- `outputStyle`の値は`output-styles/`のファイルの`name`と大文字・小文字まで一致させます。一致しないと標準のスタイルになります。
 - Claude Code本体の更新は、このリポジトリとは別です。`hooks/update-check.sh`が新しい版を知らせるので、`claude update`で更新します。
 
 ## ライセンス
