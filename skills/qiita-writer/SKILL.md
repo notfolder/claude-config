@@ -1,6 +1,6 @@
 ---
 name: qiita-writer
-description: Use when the user asks to create or revise a Japanese Qiita technical article, requests Qiita-style technical Markdown with front matter or tags, or asks to convert notes/READMEs/dev logs into a Qiita article. Triggers on: "Qiita記事にして", "Qiita用に整えて", "タグを考えて", "front matterを付けて", "技術記事として構成して", "READMEから記事を書いて". Do not apply for casual SNS posts, soft Note-style essays, or PR copy unless Qiita is explicitly requested.
+description: 'Use when the user asks to create or revise a Japanese Qiita technical article, requests Qiita-style technical Markdown with front matter or tags, or asks to convert notes/READMEs/dev logs into a Qiita article. Triggers on: "Qiita記事にして", "Qiita用に整えて", "タグを考えて", "front matterを付けて", "技術記事として構成して", "READMEから記事を書いて". Do not apply for casual SNS posts, soft Note-style essays, or PR copy unless Qiita is explicitly requested.'
 ---
 
 # qiita-writer
@@ -9,6 +9,11 @@ Qiita 向けの日本語技術記事を作成・整理・改善するための s
 
 ## 初めて読む人がそのまま理解できる文章を書く
 
+- **比喩や飾った言い回し（mannered prose）を使わず、文字どおりの言い方で書く。**
+  応答、ファイル、コミットメッセージ、コメントなど日本語の文章すべてに当てはめる。
+  例:「回してみる価値のあるダイヤル」→「変えてみる価値のあるパラメータ」、
+  「この点はまだ仕事をしている」→「この点はまだ重要だ」。
+  定着した用語（ボトルネックなど）はそのまま使う。
 - 専門用語は、その分野で普通に使われている語を使う。自分で言い換えない。
 - 自分で作った呼び名、略語、たとえ、ぼかした言い方を使わない。何が起きているか具体的に書く。
 - 前に出した記号や番号だけで物事を指さない。指す時は中身を言葉で書く。
