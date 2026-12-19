@@ -24,6 +24,9 @@
 !/agents/
 !/commands/
 !/output-styles/
+# .history/ はセッションの引き継ぎ（session-handover）の書き先。公開する前提で、
+# commit の前に個人情報と秘密情報を伏せ字にする。
+!/.history/
 
 # settings.json と projects/（会話履歴・メモリ）は同期しない（ユーザー判断 2026-10-12）。
 # このリポジトリは公開しており、settings.json には許可したコマンドの履歴が、
