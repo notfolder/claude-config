@@ -1,0 +1,2 @@
+# Windows の git が改行を CRLF に変えると sh で動かなくなるので、LF に固定する。
+/context-statusline.sh text eol=lf

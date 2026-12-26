@@ -14,6 +14,7 @@
 
 # --- 同期する設定 ---
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/LICENSE
 !/CLAUDE.md
